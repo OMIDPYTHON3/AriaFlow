@@ -1,0 +1,24 @@
+# aria2.conf template for AriaFlow
+# Replace the secret and paths before using it.
+
+enable-rpc=true
+rpc-listen-all=false
+rpc-listen-port=6800
+rpc-secret=REPLACE_WITH_A_LONG_RANDOM_SECRET
+rpc-allow-origin-all=true
+
+# Output and session files on the aria2 host.
+dir=/home/your-user/Downloads/aria2
+continue=true
+save-session=/home/your-user/.config/aria2/aria2.session
+save-session-interval=30
+input-file=/home/your-user/.config/aria2/aria2.session
+force-save=true
+max-download-result=500
+
+# Reasonable starting point; tune for your connection.
+max-concurrent-downloads=5
+max-connection-per-server=8
+split=8
+min-split-size=1M
+file-allocation=falloc
