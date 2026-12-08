@@ -211,4 +211,17 @@ describe.skipIf(!aria2Available)('AriaFlow UI against a real aria2 daemon', () =
     },
     25_000,
   )
+
+  it('confirms a changed download directory with a green toast', async () => {
+    const user = userEvent.setup()
+    renderApp('/settings')
+    await screen.findByRole('heading', { name: /configure ariaflow/i })
+    await user.click(screen.getByRole('button', { name: /download defaults/i }))
+    const directory = screen.getByLabelText(/download directory/i)
+    await user.clear(directory)
+    await user.type(directory, '/tmp/ariaflow-test-dir')
+    await user.tab()
+    expect(await screen.findByText(/download location updated/i)).toBeInTheDocument()
+    expect(screen.getByText(/\/tmp\/ariaflow-test-dir/)).toBeInTheDocument()
+  })
 })

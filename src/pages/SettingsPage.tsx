@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowDownToLine,
   CheckCircle2,
@@ -102,6 +102,7 @@ export function SettingsPage() {
     concurrent: '',
   })
   const [confirm, setConfirm] = useState<ConfirmState>()
+  const notifiedDirRef = useRef(settings.defaults.dir)
 
   useEffect(() => {
     setConnectionDraft(settings.connection)
@@ -162,6 +163,19 @@ export function SettingsPage() {
     toast({
       title: 'Connection settings saved',
       description: 'AriaFlow is reconnecting with the new configuration.',
+      tone: 'success',
+    })
+  }
+
+  const notifyDirectoryChange = () => {
+    const value = settings.defaults.dir.trim()
+    if (value === notifiedDirRef.current) return
+    notifiedDirRef.current = value
+    toast({
+      title: 'Download location updated',
+      description: value
+        ? `New downloads will be saved in ${value}`
+        : "New downloads will use aria2's default directory",
       tone: 'success',
     })
   }
@@ -497,7 +511,16 @@ export function SettingsPage() {
                 </header>
                 <div className="settings-form-grid">
                   <Field label="Download directory" htmlFor="default-dir" hint="A path on the aria2 host." optional>
-                    <Input id="default-dir" placeholder="/downloads" value={settings.defaults.dir} onChange={(event) => updateDefaults({ dir: event.target.value })} />
+                    <Input
+                      id="default-dir"
+                      placeholder="/downloads"
+                      value={settings.defaults.dir}
+                      onChange={(event) => updateDefaults({ dir: event.target.value })}
+                      onBlur={notifyDirectoryChange}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter') event.currentTarget.blur()
+                      }}
+                    />
                   </Field>
                   <Field label="Split" htmlFor="default-split" hint="0 uses aria2's default." optional>
                     <Input id="default-split" type="number" min="0" value={settings.defaults.split || ''} placeholder="aria2 default" onChange={(event) => updateDefaults({ split: Number(event.target.value) || 0 })} />
