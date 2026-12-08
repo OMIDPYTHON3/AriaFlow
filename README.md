@@ -2,6 +2,12 @@
 
 A professional, local-first download manager for [aria2](https://aria2.github.io/), built with React, TypeScript, and Vite. AriaFlow talks directly to the aria2 JSON-RPC API over HTTP and WebSocket, so you can manage an existing aria2 daemon without a Docker container or an extra backend.
 
+## Screenshots
+
+![AriaFlow overview with live bandwidth and queue controls](docs/screenshots/overview.png)
+
+![AriaFlow downloads list with filters, search, and bulk actions](docs/screenshots/downloads.png)
+
 ## Features
 
 - **Real aria2 integration** using the documented JSON-RPC API. No mock data or placeholder controls.
