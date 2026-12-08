@@ -1,0 +1,7 @@
+# Optional Apache compatibility for path-based URLs from older AriaFlow builds.
+# Current AriaFlow routes live after the URL fragment (#/downloads) and never
+# reach Apache. Adjust the redirect target if the app is served from a subpath.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(downloads|queue|history|settings)(/.*)?$ /#/$1$2 [NE,R=302,L,QSA]
+</IfModule>

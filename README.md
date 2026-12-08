@@ -73,7 +73,9 @@ npm run build
 npm run preview
 ```
 
-Deploy the `dist/` directory to any static host. Because the app uses browser routing, configure the host to fall back to `index.html` for unknown paths (for example, `try_files $uri /index.html` in nginx).
+Deploy the `dist/` directory to any static host. AriaFlow uses hash-based routing (`/#/downloads`), so refreshing any in-app page does not require server rewrite rules or SPA fallback configuration.
+
+The build also includes an optional `public/.htaccess` for Apache. It redirects legacy path URLs such as `/downloads` to their hash equivalents. Apache must allow `.htaccess` overrides and `mod_rewrite` for that redirect to work; normal AriaFlow navigation does not depend on it.
 
 AriaFlow is a static frontend. The browser must be able to reach the aria2 RPC endpoint, and aria2 must allow the origin. There is no server-side component to proxy requests for you.
 

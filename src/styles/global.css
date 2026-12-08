@@ -1450,6 +1450,13 @@ svg {
 .empty-state__action {
   margin-top: 15px;
 }
+.button-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
 .panel {
   min-width: 0;

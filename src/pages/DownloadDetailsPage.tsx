@@ -366,13 +366,21 @@ export function DownloadDetailsPage() {
           <ArrowLeft className="icon" aria-hidden="true" /> Back to downloads
         </Link>
         <EmptyState
-          icon={AlertCircle}
-          title="Download not found"
-          description={loadError ?? 'aria2 no longer has a download with this GID. It may have been cleared from history.'}
+          icon={Files}
+          title="This download is no longer available"
+          description="It may have finished and been cleared from history, been removed, or the link is out of date. aria2 may also be unreachable right now. Your other downloads are unaffected."
           action={
-            <Button variant="secondary" onClick={() => navigate('/downloads')}>
-              Open downloads
-            </Button>
+            <div className="button-row">
+              <Button variant="primary" onClick={() => navigate('/downloads')}>
+                Back to downloads
+              </Button>
+              <Button variant="secondary" onClick={() => navigate('/history')}>
+                Open history
+              </Button>
+              <Button variant="ghost" icon={RotateCcw} onClick={() => void fetchDetails()}>
+                Try again
+              </Button>
+            </div>
           }
         />
       </div>

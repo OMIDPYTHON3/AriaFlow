@@ -24,9 +24,9 @@ function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-function renderApp() {
+function renderApp(initialEntry = '/') {
   return render(
-    <MemoryRouter initialEntries={['/']}>
+    <MemoryRouter initialEntries={[initialEntry]}>
       <SettingsProvider>
         <ToastProvider>
           <Aria2Provider>
@@ -192,5 +192,23 @@ describe.skipIf(!aria2Available)('AriaFlow UI against a real aria2 daemon', () =
       expect((await screen.findAllByText(/slow-ui\.bin/)).length).toBeGreaterThan(0)
     },
     35_000,
+  )
+
+  it(
+    'shows a friendly empty state for a download that no longer exists',
+    async () => {
+      renderApp('/downloads/0000000000000000')
+      expect(
+        await screen.findByText(
+          /this download is no longer available/i,
+          {},
+          { timeout: 12_000 },
+        ),
+      ).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /back to downloads/i })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /open history/i })).toBeInTheDocument()
+      expect(screen.queryByText(/GID .* is not found/i)).not.toBeInTheDocument()
+    },
+    25_000,
   )
 })

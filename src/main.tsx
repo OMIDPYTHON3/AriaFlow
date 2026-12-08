@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { HashRouter } from 'react-router-dom'
 import '@fontsource-variable/inter'
 import { App } from './App'
 import { SettingsProvider } from './context/SettingsContext'
@@ -18,11 +18,11 @@ createRoot(document.getElementById('root')!).render(
         <Aria2Provider>
           <ScheduleProvider>
             <UiProvider>
-              <BrowserRouter>
+              <HashRouter>
                 <ErrorBoundary>
                   <App />
                 </ErrorBoundary>
-              </BrowserRouter>
+              </HashRouter>
             </UiProvider>
           </ScheduleProvider>
         </Aria2Provider>
